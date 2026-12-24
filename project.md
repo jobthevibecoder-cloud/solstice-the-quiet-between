@@ -96,7 +96,7 @@ NPC schedules and recognition flags; enterable interiors; branching side stories
 
 ### Runtime
 
-**TypeScript + Vite + PlayCanvas Engine.** PlayCanvas is browser-focused and documents WebGL 2 and WebGPU rendering, glTF workflows and asset optimization. Prefer WebGPU when supported, retain WebGL 2 as a compatibility path, and adapt settings to device capability. [PlayCanvas Engine manual](https://developer.playcanvas.com/user-manual/engine/) · [Engine features](https://playcanvas.com/products/engine) · [Optimization guidelines](https://developer.playcanvas.com/user-manual/optimization/guidelines/)
+**TypeScript + Vite + PlayCanvas Engine.** PlayCanvas is browser-focused and documents WebGL 2 and WebGPU rendering, glTF workflows and asset optimization. Use WebGL 2 as the conservative default for broad browser compatibility; WebGPU is an opt-in path (`?renderer=webgpu`) and must be validated per device. Adapt resolution and effects to device capability. [PlayCanvas Engine manual](https://developer.playcanvas.com/user-manual/engine/) · [Engine features](https://playcanvas.com/products/engine) · [Optimization guidelines](https://developer.playcanvas.com/user-manual/optimization/guidelines/)
 
 ### 3D authoring
 
@@ -147,7 +147,7 @@ Techniques: WebGL2 fallback; adapt resolution; frustum/distance culling; distric
 | Low mobile | Android, 3–4 GB RAM, integrated GPU | 30 fps target, reduced shadows, touch controls |
 | Mid mobile | Current mid-range Android/iPhone | 30–45 fps target |
 | Integrated laptop | Older Intel/AMD GPU | WebGL2 fallback, low shadows, stable 30 fps |
-| Discrete laptop | Current gaming laptop | WebGPU preferred, higher render scale |
+| Discrete laptop | Current gaming laptop | WebGPU opt-in after validation, higher render scale |
 | Tablet | iPadOS / Android tablet | Touch UI, responsive orientation |
 
 **Not yet verified:** physical-device memory, iOS Safari, Firefox Android, old GPU fallback, thermal throttling and sustained frame pacing. No universal browser compatibility or <1 GB claim should be made before those tests.

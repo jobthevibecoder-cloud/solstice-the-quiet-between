@@ -1,6 +1,6 @@
 # Solstice: The Quiet Between
 
-A browser-first 3D story/action adventure prototype. Open a URL; no installer, forced login, or backend is required for Chapter 01.
+A browser-first 3D story/action adventure prototype. Open a URL; no installer or forced login is required for Chapter 01.
 
 ## Run locally
 
@@ -9,9 +9,7 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL (usually `http://localhost:5173`).
-
-The authored scene, stylesheet, and Blender starter generator are stored in `source-pack.tar.br`. The `predev`, `pretest`, and `prebuild` scripts unpack them automatically using Node's built-in Brotli support and the system `tar` command.
+Open the Vite URL (usually `http://localhost:5173`). The authored scene, stylesheet, and Blender starter generator are stored in `source-pack.tar.br`; scripts unpack them before dev, tests, and builds.
 
 ## Build and test
 
@@ -35,7 +33,7 @@ Touch devices use the on-screen joystick and action buttons.
 ## Tech stack
 
 - TypeScript + Vite
-- PlayCanvas Engine (WebGPU preferred; WebGL 2 compatibility path)
+- PlayCanvas Engine (WebGL 2 baseline; optional WebGPU via `?renderer=webgpu`)
 - Blender Python (`bpy`) for GLB asset production
 - Vercel static deployment
 
