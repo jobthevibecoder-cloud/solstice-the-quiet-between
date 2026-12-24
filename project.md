@@ -96,7 +96,7 @@ NPC schedules and recognition flags; enterable interiors; branching side stories
 
 ### Runtime
 
-**TypeScript + Vite + PlayCanvas Engine.** PlayCanvas is browser-focused and documents WebGL 2 and WebGPU rendering, glTF workflows and asset optimization. Use WebGL 2 as the conservative default for broad browser compatibility; WebGPU is an opt-in path (`?renderer=webgpu`) and must be validated per device. Adapt resolution and effects to device capability. [PlayCanvas Engine manual](https://developer.playcanvas.com/user-manual/engine/) · [Engine features](https://playcanvas.com/products/engine) · [Optimization guidelines](https://developer.playcanvas.com/user-manual/optimization/guidelines/)
+**TypeScript + Vite + PlayCanvas Engine.** PlayCanvas is browser-focused and documents WebGL 2 and WebGPU rendering, glTF workflows and asset optimization. Prefer WebGPU when supported, retain WebGL 2 as a compatibility path, and adapt settings to device capability. [PlayCanvas Engine manual](https://developer.playcanvas.com/user-manual/engine/) · [Engine features](https://playcanvas.com/products/engine) · [Optimization guidelines](https://developer.playcanvas.com/user-manual/optimization/guidelines/)
 
 ### 3D authoring
 
@@ -147,7 +147,7 @@ Techniques: WebGL2 fallback; adapt resolution; frustum/distance culling; distric
 | Low mobile | Android, 3–4 GB RAM, integrated GPU | 30 fps target, reduced shadows, touch controls |
 | Mid mobile | Current mid-range Android/iPhone | 30–45 fps target |
 | Integrated laptop | Older Intel/AMD GPU | WebGL2 fallback, low shadows, stable 30 fps |
-| Discrete laptop | Current gaming laptop | WebGPU opt-in after validation, higher render scale |
+| Discrete laptop | Current gaming laptop | WebGPU preferred, higher render scale |
 | Tablet | iPadOS / Android tablet | Touch UI, responsive orientation |
 
 **Not yet verified:** physical-device memory, iOS Safari, Firefox Android, old GPU fallback, thermal throttling and sustained frame pacing. No universal browser compatibility or <1 GB claim should be made before those tests.
@@ -198,3 +198,11 @@ Techniques: WebGL2 fallback; adapt resolution; frustum/distance culling; distric
 - [Grand Theft Auto VI official site](https://www.rockstargames.com/VI)
 
 **Product truth:** This is the first original browser-playable chapter, not a GTA replacement and not a finished photorealistic open world. The first slice proves the story tone, interaction loop and delivery architecture; visual fidelity, simulation breadth and device performance must be earned in measured milestones.
+
+## Expanded research companion
+
+A companion landscape study retrieved and synthesised **96 public sources on December 24, 2026** across player/community reactions, recent open-world reviews, GDC craft talks, narrative design, and browser 3D engine/performance documentation. It is a substantive multi-source synthesis, **not an exhaustive scrape of every post or media outlet**. Treat individual forum comments as qualitative anecdotes rather than representative survey data.
+
+[Open the complete 96-source research report](https://agent.tinyfish.ai/research/01a2a895-6674-7536-b384-15cf91d9640a).
+
+The report recommends a WebGL 2 baseline with WebGPU as progressive enhancement and argues for a dense, hand-authored district, character-led side stories, clear exploration entry points, and purposeful player agency over a giant map full of filler. This project currently uses PlayCanvas; the engine choice can be revisited after the first playable slice is validated on target devices.

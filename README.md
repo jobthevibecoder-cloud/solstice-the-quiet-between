@@ -39,6 +39,8 @@ Touch devices use the on-screen joystick and action buttons.
 
 See [`project.md`](./project.md) for the story bible, research synthesis, design pillars, technical comparisons, performance budgets, test plan, and roadmap.
 
+[Read the complete 96-source landscape report](https://agent.tinyfish.ai/research/01a2a895-6674-7536-b384-15cf91d9640a).
+
 ## Current scope
 
 This is an early playable vertical slice using procedural blockout geometry. It is not the final photoreal asset pass. Physical-device RAM and cross-browser performance still need validation before claiming the 1 GB ceiling is met everywhere.
