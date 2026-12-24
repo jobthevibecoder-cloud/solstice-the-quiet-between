@@ -102,7 +102,32 @@ NPC schedules and recognition flags; enterable interiors; branching side stories
 
 **Blender 4.x+ with Python (`bpy`)**, export glTF 2.0 / GLB. Use shared PBR material families and real-world scale. Generate LODs for hero props and characters. Use Meshopt for animated models and/or Draco for static geometry; use KTX2/Basis for GPU-friendly textures. Maintain asset provenance and license records. Target *stylized photorealism*: grounded proportions and plausible surfaces, with softened color grading and readable silhouettes.
 
-A starter Blender Python generator is included in `tools/blender/generate_starter_assets.py`. The current scene still uses procedural PlayCanvas primitives as blockout geometry; the photoreal GLB art pass is not complete.
+A starter Blender Python generator is included in `tools/blender/generate_starter_assets.py`. Mara's current runtime model is an articulated procedural PlayCanvas rig, not an imported GLB; the town buildings, trees and major props remain procedural blockout meshes. The final photoreal GLB character, facial rig, animation clips and environment art pass remain production tasks.
+
+### Rendering stack and visual targets
+
+The Chapter 01 renderer uses the requested visual techniques with quality-tier fallbacks:
+
+| Technique | Implementation | Low-tier fallback |
+|---|---|---|
+| Procedural noise | Seamless tiled canvas-generated material grain | Smaller shared texture |
+| Normal mapping | Tangent-space normal texture shared by material families | Reduced bumpiness |
+| Roughness map | Grayscale surface map used through PlayCanvas gloss inversion | Lower-resolution texture |
+| Ambient occlusion | Material AO map plus CameraFrame SSAO on mid/high tiers | Material AO only |
+| Soft directional shadows | Warm directional sun with PCF soft filtering | 512px shadow map, fewer cascades |
+| Surface scattering | Diffuse transmission for foliage and subtle skin response | Reduced transmission |
+| Planar reflection | Secondary reflection camera and water-only layer, updated at a capped rate | Fresnel/specular water |
+| Water caustics | Animated additive caustic patches | Fewer, dimmer patches |
+| Fresnel rim light | Cool rim light and clear-coat response | Reduced rim intensity |
+| Volumetric fog | CameraFrame height fog lit by directional sunlight on high tier | Linear distance fog |
+| Emissive bloom | CameraFrame bloom on mid/high tiers | Emissive materials without bloom |
+| ACES filmic tone mapping | CameraFrame rendering tone mapping set to ACES | Camera tone mapping fallback |
+
+This stack is deliberately tiered. Planar reflection and ray-marched volumetrics are disabled on low-tier devices; texture sizes, samples and pixel ratio are capped to protect mobile GPU memory and thermals. These settings are initial engineering defaults, not proof that all devices meet the 1 GB browser-memory requirement.
+
+### Mara's current model
+
+Mara is currently an articulated procedural PlayCanvas rig with layered terracotta clothing, lapels, hair and ponytail, face and eye details, articulated limbs, boots, a cross-body satchel and a handheld recorder. Idle breathing, head movement and walking arm/leg cycles make the silhouette read as a character rather than a stick placeholder. It remains stylized procedural geometry; the final Blender-authored, textured, skinned GLB character is still planned.
 
 ### Alternatives considered
 
