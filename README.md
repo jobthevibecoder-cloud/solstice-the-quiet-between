@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL (usually `http://localhost:5173`). The authored scene, stylesheet, and Blender starter generator are stored in `source-pack.tar.br`; scripts unpack them before dev, tests, and builds.
+Open the Vite URL (usually `http://localhost:5173`). The PlayCanvas scene, stylesheet, and Blender starter generator are stored in a compressed source bundle split into nine numbered text files under `source-pack/`. `tools/unpack.mjs` validates, reassembles and extracts the bundle before dev, tests and production builds.
 
 ## Build and test
 
@@ -34,6 +34,7 @@ Touch devices use the on-screen joystick and action buttons.
 
 - TypeScript + Vite
 - PlayCanvas Engine (WebGL 2 baseline; optional WebGPU via `?renderer=webgpu`)
+- Procedural PBR surface maps, device-tiered CameraFrame post-processing and character animation
 - Blender Python (`bpy`) for GLB asset production
 - Vercel static deployment
 
@@ -43,4 +44,4 @@ See [`project.md`](./project.md) for the story bible, research synthesis, design
 
 ## Current scope
 
-This is an early playable vertical slice using procedural blockout geometry. It is not the final photoreal asset pass. Physical-device RAM and cross-browser performance still need validation before claiming the 1 GB ceiling is met everywhere.
+This is an early playable vertical slice. Mara now uses an articulated procedural character rig with layered clothing, face and hair details; the town is still procedural blockout geometry, not a final photoreal asset pass. Physical-device RAM and cross-browser performance still need validation before claiming the 1 GB ceiling is met everywhere.
