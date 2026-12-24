@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#173f48" />
+    <meta name="description" content="Solstice: The Quiet Between — a warm, strange, browser-first 3D story adventure." />
+    <title>Solstice — The Quiet Between</title>
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="Solstice 3D game world"></canvas>
+    <div id="boot-screen" class="boot-screen">
+      <div class="boot-mark">S</div>
+      <p>Waking the shoreline…</p>
+      <div class="boot-meter"><span></span></div>
+    </div>
+
+    <main id="game-ui" class="game-ui" aria-live="polite">
+      <header class="hud-top">
+        <div class="brand-lockup"><span class="brand-symbol">✳</span><div><strong>SOLSTICE</strong><small>THE QUIET BETWEEN</small></div></div>
+        <div class="hud-location"><span class="live-dot"></span><span id="location-label">SEREIN BAY · 09:07</span></div>
+        <div class="memory-counter"><span class="memory-icon">◈</span><span id="memory-count">0 / 3</span><small> ECHOES</small></div>
+      </header>
+
+      <section class="objective-card" aria-label="Current objective">
+        <div class="eyebrow">YOUR NEXT THREAD</div>
+        <strong id="objective-title">Follow the first light</strong>
+        <p id="objective-copy">Find the old radio tower above the tide pools.</p>
+      </section>
+
+      <div class="world-hint" id="world-hint"><span class="hint-key">WASD</span> move <span class="hint-sep">·</span> drag to look <span class="hint-sep">·</span> <span class="hint-key">E</span> interact <span class="hint-sep">·</span> <span class="hint-key">F</span> pulse</div>
+      <div id="interaction-prompt" class="interaction-prompt"><kbd>E</kbd><span id="interaction-label">Listen</span></div>
+      <div id="toast" class="toast" role="status"></div>
+
+      <section id="dialogue-panel" class="dialogue-panel" aria-label="Conversation">
+        <div class="dialogue-topline"><span class="dialogue-kicker">A MOMENT IN SEREIN</span><button id="dialogue-close" aria-label="Close dialogue">×</button></div>
+        <h2 id="dialogue-name">Hana</h2>
+        <p id="dialogue-text"></p>
+        <button id="dialogue-next" class="button button-light">Keep going <span>→</span></button>
+      </section>
+
+      <div class="bottom-hud">
+        <div class="health-readout"><span class="health-dot"></span><span id="health-label">STEADY</span></div>
+        <div class="action-readout"><span class="pulse-ring">◎</span><div><b>RESONANCE</b><div class="energy-track"><span id="energy-fill"></span></div></div></div>
+      </div>
+
+      <div class="mobile-controls" id="mobile-controls">
+        <div class="stick-zone" id="stick-zone"><div class="stick-base"><div class="stick-knob" id="stick-knob"></div></div></div>
+        <div class="mobile-actions">
+          <button id="mobile-interact" class="mobile-action interact-action">E</button>
+          <button id="mobile-pulse" class="mobile-action pulse-action">◎</span></button>
+          <button id="mobile-run" class="mobile-action run-action">RUN</button>
+        </div>
+      </div>
+
+      <section id="intro-panel" class="intro-panel">
+        <div class="intro-sky-label"><span class="sun-dot"></span> AN ORIGINAL STORY ADVENTURE</div>
+        <div class="intro-content">
+          <p class="intro-overline">CHAPTER 01 · THE FIRST SIGNAL</p>
+          <h1>Solstice<span:</span><br/><em>The Quiet Between</em></h1>
+          <div class="intro-rule"></div>
+          <p class="intro-story">Six summers ago, the sea returned the boat but not your sister, Elia. Serein Bay learned to live with the silence. Then, this morning, a cassette appeared beneath your door — carrying her voice, clear as sunlight:</p>
+          <blockquote>“Meet me where the day first touches water.”</blockquote>
+          <p class="intro-story intro-last">You came home to return the tape. The town has other plans.</p>
+          <button id="begin-button" class="button button-primary">Step into Serein <span>→</span></button>
+          <div class="intro-footnote">No download. Just a little time by the sea.</div>
+        </div>
+        <div class="intro-side-note">A STORY ABOUT THE THINGS WE KEEP<br/>AND THE THINGS THAT SET US FREE</div>
+      </section>
+
+      <div class="chapter-end" id="chapter-end">
+        <div class="chapter-card">
+          <p class="intro-overline">END OF CHAPTER 01</p>
+          <h2>The sea remembers<br/><em>differently.</em></h2>
+          <p id="ending-copy">The signal is awake again. Somewhere beyond the breakwater, a second light has answered.</p>
+          <div class="ending-stats"><span>3 ECHOES FOUND</span><span>SEREIN BAY · SIGNAL FOUND</span></div>
+          <button id="return-button" class="button button-primary">Keep exploring <span>→</span></button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

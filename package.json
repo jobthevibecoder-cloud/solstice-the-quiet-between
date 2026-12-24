@@ -1,0 +1,22 @@
+{
+  "name": "solstice-the-quiet-between",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node tools/unpack.mjs",
+    "prebuild": "node tools/unpack.mjs",
+    "pretest": "node tools/unpack.mjs",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run"
+  },
+  "dependencies": { "playcanvas": "^2.8.0" },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2",
+    "vite": "^7.0.0",
+    "vitest": "^3.0.8"
+  }
+}
