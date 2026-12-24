@@ -231,3 +231,40 @@ A companion landscape study retrieved and synthesised **96 public sources on Dec
 [Open the complete 96-source research report](https://agent.tinyfish.ai/research/01a2a895-6674-7536-b384-15cf91d9640a).
 
 The report recommends a WebGL 2 baseline with WebGPU as progressive enhancement and argues for a dense, hand-authored district, character-led side stories, clear exploration entry points, and purposeful player agency over a giant map full of filler. This project currently uses PlayCanvas; the engine choice can be revisited after the first playable slice is validated on target devices.
+
+
+## 11. Game-development skill system
+
+On 24 December 2026, this project adopted a pinned, project-relevant subset of [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), upstream commit `2edd54a2af7234030770e862b155057df79988be`. The upstream repository provides a router and 82 game-development skills. We selected the guides needed for this browser game rather than carrying unrelated engine workflows into the runtime.
+
+### Local guides
+
+- `.agents/skills/router/SKILL.md` — route each task to the right specialist.
+- `.agents/skills/router/references/custom-engines.md` — preserve PlayCanvas and map engine-neutral concepts to verified APIs.
+- `.agents/skills/game-loop/SKILL.md` — iterate through a playable loop, newcomer playtests, comparisons and handover.
+- `.agents/skills/game-visuals/SKILL.md` — connect visual direction to a measurable in-motion result.
+- `.agents/skills/create-game-assets/SKILL.md` — approve a representative hero asset, produce coherent families, validate 3D assets and preserve provenance.
+- `.agents/skills/performance-optimization/SKILL.md` — measure baseline, isolate CPU/GPU costs, change one bottleneck and remeasure.
+- `.agents/skills/web-game-playtest/SKILL.md` — replay real browser inputs and inspect opening, active play, outcome, errors and screenshots.
+
+### Art and rendering rules
+
+Target stylized photorealism: plausible proportions, expressive silhouettes, believable PBR surfaces, warm sunlight, atmospheric depth, colorful architecture and a dreamlike shift between ordinary life and uncanny danger. Evaluate procedural noise, normal maps, roughness maps, ambient occlusion, soft directional shadows, surface/subsurface scattering, planar reflections, water caustics, Fresnel rim light, volumetric fog, emissive bloom and ACES filmic tone mapping. Every expensive effect requires a quality tier and cheaper fallback; never stack effects merely to advertise them.
+
+### Project-specific workflow
+
+1. Preserve PlayCanvas and its pinned API version unless a measured project-level decision justifies a migration.
+2. Inspect and play the existing route before changing it.
+3. For assets, define a style guide and manifest first. Distinguish placeholders from approved production assets and record source and license.
+4. Validate GLB scale, node hierarchy, pivots, UVs, normals, materials, rig, animation clips, collision proxies and LODs in the actual game.
+5. Profile the weakest available device; WebGL 2 remains the baseline. WebGPU is progressive enhancement.
+6. Test before/input/after, a failure path, chapter completion and restart. A canvas element or successful build alone does not prove the world rendered.
+7. Record what was actually tested. Do not claim the 1 GB memory ceiling or mobile performance without measurements.
+
+### Source-pack maintenance
+
+The current repository reconstructs `src/game.ts`, `src/style.css`, `src/playcanvas-scripts.d.ts` and `tools/blender/` from the compressed source archive via `tools/unpack.mjs`. Predev, pretest and prebuild run this unpacker. Changes to reconstructed files must be synchronized back into the archive and numbered source-pack parts or they will be overwritten.
+
+### Verification baseline recorded during skill adoption
+
+A clean Vercel sandbox checkout on 24 December 2026 ran `npm install`, `npm test` and `npm run build`. The existing quest suite passed (3 tests) and the Vite production build completed. Vite warned that at least one minified chunk exceeded 900 kB. `npm audit --omit=dev` reported no production dependency advisories; the complete dependency tree reported three advisories (one moderate, two critical), which remain to be triaged. No physical-phone GPU, browser-process RAM or sustained frame-time measurement was performed in that sandbox.

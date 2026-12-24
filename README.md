@@ -45,3 +45,10 @@ See [`project.md`](./project.md) for the story bible, research synthesis, design
 ## Current scope
 
 This is an early playable vertical slice. Mara now uses an articulated procedural character rig with layered clothing, face and hair details; the town is still procedural blockout geometry, not a final photoreal asset pass. Physical-device RAM and cross-browser performance still need validation before claiming the 1 GB ceiling is met everywhere.
+
+
+## Game-development agent workflow
+
+This repository contains a pinned, project-relevant subset of [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) under `.agents/skills/`. Start every game-development task with [AGENTS.md](./AGENTS.md) and the local router. The selected guides cover custom-engine integration, game-loop iteration, visuals, asset production, performance profiling and browser playtesting.
+
+The upstream skills are pinned to `2edd54a2af7234030770e862b155057df79988be`. Their Apache-2.0 license and notice are preserved in [third_party/gamedev-skills](./third_party/gamedev-skills/).
