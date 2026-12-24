@@ -45,3 +45,27 @@ try {
 } finally {
   try { unlinkSync(temporaryTar); } catch { /* already removed */ }
 }
+
+/*
+ * Keep generated TypeScript compatible with the current DOM type definitions.
+ * The bundled source is still plain TypeScript; this is a build-time typing shim
+ * for the two PlayCanvas ESM scripts and the generic typed-array DOM signature.
+ */
+const gameSourcePath = join(root, 'src', 'game.ts');
+if (existsSync(gameSourcePath)) {
+  const gameSource = readFileSync(gameSourcePath, 'utf8');
+  const oldImageDataCall = 'new ImageData(data, size, size)';
+  const typedImageDataCall = 'new ImageData(data as unknown as ImageDataArray, size, size)';
+  if (gameSource.includes(oldImageDataCall)) {
+    writeFileSync(gameSourcePath, gameSource.replace(oldImageDataCall, typedImageDataCall));
+  }
+}
+const declarationsPath = join(root, 'src', 'playcanvas-scripts.d.ts');
+writeFileSync(declarationsPath, `declare module 'playcanvas/scripts/esm/camera-frame.mjs' {
+  export const CameraFrame: any;
+}
+
+declare module 'playcanvas/scripts/esm/planar-renderer.mjs' {
+  export const PlanarRenderer: any;
+}
+`);
